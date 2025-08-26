@@ -266,7 +266,11 @@ class RekapPresensi extends Page
                         COUNT(CASE WHEN attendances.status = "Alpa" THEN 1 END) as alpa_count,
                         COUNT(attendances.id) as total_count
                     ')
-                    ->groupBy('students.id', 'classes.id', 'subjects.id')
+                     ->groupBy(
+                        'students.id', 'students.name',
+                        'classes.id', 'classes.name',
+                        'subjects.id', 'subjects.nama'
+                    )
                     ->get();
 
                 // Memetakan data rekapitulasi ke format yang diinginkan untuk PDF.
