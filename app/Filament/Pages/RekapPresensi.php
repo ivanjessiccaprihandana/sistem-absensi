@@ -172,7 +172,11 @@ class RekapPresensi extends Page
                 COUNT(attendances.id) as total_count
             ')
             // Mengelompokkan hasil berdasarkan siswa, kelas, dan mata pelajaran untuk agregasi.
-            ->groupBy('students.id', 'classes.id', 'subjects.id')
+            ->groupBy(
+                'students.id', 'students.name',
+                'classes.id', 'classes.name',
+                'subjects.id', 'subjects.nama'
+            )
             ->get();
 
         // Memetakan hasil query ke format array yang lebih mudah digunakan di view.
