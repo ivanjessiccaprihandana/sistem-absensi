@@ -5,10 +5,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {{-- Filter Jurusan --}}
             <div>
-                <label for="filterJurusan" class="block mb-1 font-semibold text-sm">Jurusan</label>
+                <label for="filterJurusan" class="block mb-1 font-semibold text-sm">Mata Pelajaran</label>
                 <select wire:model.live="filterJurusan" id="filterJurusan"
                     class="w-full border-gray-300 rounded-md shadow-sm focus:border-primary-500 focus:ring-primary-500">
-                    <option value="">- Pilih Jurusan -</option>
+                    <option value="">- Pilih Mata Pelajaran -</option>
                     @foreach ($this->jurusanOptions as $jurusan)
                         <option value="{{ $jurusan }}">{{ $jurusan }}</option>
                     @endforeach
