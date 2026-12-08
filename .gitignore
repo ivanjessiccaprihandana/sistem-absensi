@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Database dumps (Laravel schema dumps in database/schema are allowed)
+*.sql
+!database/schema/*.sql
