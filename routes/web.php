@@ -7,5 +7,7 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/rekap-presensi/pdf', [RekapPresensi::class, 'download'])->name('rekap.presensi.pdf');
+Route::middleware(['auth', 'panel.access'])->group(function () {
+    Route::get('/rekap-presensi/pdf', [RekapPresensi::class, 'download'])->name('rekap.presensi.pdf');
+});
 
